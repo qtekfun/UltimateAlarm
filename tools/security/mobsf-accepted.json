@@ -1,0 +1,9 @@
+{
+  "high": {
+    "certificate: Application signed with debug certificate": "CI has no signing key, so this build uses the debug one; the release workflow signs with the real key."
+  },
+  "permission": {
+    "android.permission.CAMERA": "The challenge of scanning a code to stop an alarm; asked for when it is set.",
+    "android.permission.POST_NOTIFICATIONS": "The alarm that is ringing, and the next one."
+  }
+}
