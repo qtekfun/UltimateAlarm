@@ -96,4 +96,5 @@
   <string name="settings_backup_summary">Exportar, importar y copias automáticas en tu Nextcloud</string>
   <string name="settings_assistant">Asistente de fiabilidad</string>
   <string name="settings_assistant_summary">Permisos, ajustes de batería de tu móvil y una alarma de prueba</string>
+    <string name="launcher_name">Alarmas</string>
 </resources>
