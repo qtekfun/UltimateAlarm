@@ -4,6 +4,11 @@ All notable changes to UltimateAlarm. The format follows [Keep a Changelog](http
 versions follow [SemVer](https://semver.org/); the same text is kept under `fastlane/metadata/android/*/changelogs`
 for F-Droid.
 
+## [1.0.0-rc11]
+
+### Changed
+- The name under the icon follows the phone's language: Alarmas in Spanish.
+
 ## [1.0.0-rc10]
 
 ### Changed
