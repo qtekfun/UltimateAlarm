@@ -4,6 +4,11 @@ All notable changes to UltimateAlarm. The format follows [Keep a Changelog](http
 versions follow [SemVer](https://semver.org/); the same text is kept under `fastlane/metadata/android/*/changelogs`
 for F-Droid.
 
+## [1.0.0-rc12]
+
+### Changed
+- The notification icon is now the alarm clock of the app icon.
+
 ## [1.0.0-rc11]
 
 ### Changed
