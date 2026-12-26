@@ -95,6 +95,8 @@ object BackupFormat {
     const val ENTRY_JSON = "backup.json"
     const val AUDIO_PREFIX = "audio/"
     private const val MAX_ENTRY_BYTES = 32L * 1024 * 1024
+    internal const val MAX_TOTAL_BYTES = 128L * 1024 * 1024
+    private const val MAX_ENTRIES = 1_000
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = false
@@ -142,10 +144,14 @@ object BackupFormat {
     fun unpack(bytes: ByteArray): ParsedBackup {
         var file: BackupFile? = null
         val audio = mutableMapOf<String, ByteArray>()
+        var entries = 0
+        var room = MAX_TOTAL_BYTES
         ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
             while (true) {
                 val entry = zip.nextEntry ?: break
-                val data = readBounded(zip)
+                require(++entries <= MAX_ENTRIES) { "Backup with too many entries" }
+                val data = readBounded(zip, minOf(MAX_ENTRY_BYTES, room))
+                room -= data.size
                 when {
                     entry.name == ENTRY_JSON -> file = json.decodeFromString<BackupFile>(String(data, Charsets.UTF_8))
                     entry.name.startsWith(AUDIO_PREFIX) && !entry.isDirectory -> audio[safeName(entry.name.removePrefix(AUDIO_PREFIX))] = data
@@ -159,7 +165,7 @@ object BackupFormat {
 
     fun credentials(file: BackupFile): ByteArray? = file.encryptedCredentials?.let { Base64.getDecoder().decode(it) }
 
-    private fun readBounded(zip: ZipInputStream): ByteArray {
+    private fun readBounded(zip: ZipInputStream, limit: Long): ByteArray {
         val out = ByteArrayOutputStream()
         val buffer = ByteArray(BUFFER)
         var total = 0L
@@ -167,7 +173,7 @@ object BackupFormat {
             val read = zip.read(buffer)
             if (read < 0) break
             total += read
-            require(total <= MAX_ENTRY_BYTES) { "Backup entry too large" }
+            require(total <= limit) { "Backup too large" }
             out.write(buffer, 0, read)
         }
         return out.toByteArray()

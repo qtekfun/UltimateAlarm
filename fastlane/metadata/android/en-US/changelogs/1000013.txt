@@ -1,0 +1,2 @@
+- Restoring a backup refuses files that unpack to an unreasonable size.
+- Answers from Nextcloud are always read in the background.

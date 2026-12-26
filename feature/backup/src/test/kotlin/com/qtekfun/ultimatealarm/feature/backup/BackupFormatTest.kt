@@ -72,6 +72,20 @@ class BackupFormatTest {
     }
 
     @Test
+    fun `an archive that unpacks to too much is refused`() {
+        val out = ByteArrayOutputStream()
+        ZipOutputStream(out).use { zip ->
+            val chunk = ByteArray(1024 * 1024)
+            repeat(5) { n ->
+                zip.putNextEntry(ZipEntry("audio/$n.ogg"))
+                repeat(30) { zip.write(chunk) }
+                zip.closeEntry()
+            }
+        }
+        assertThrows(IllegalArgumentException::class.java) { BackupFormat.unpack(out.toByteArray()) }
+    }
+
+    @Test
     fun `archive paths never escape`() {
         assertEquals("evil.sh", BackupFormat.safeName("../../evil.sh"))
         assertEquals("a_b.mp3", BackupFormat.safeName("dir\\a b.mp3"))

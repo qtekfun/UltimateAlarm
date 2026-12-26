@@ -4,6 +4,12 @@ All notable changes to UltimateAlarm. The format follows [Keep a Changelog](http
 versions follow [SemVer](https://semver.org/); the same text is kept under `fastlane/metadata/android/*/changelogs`
 for F-Droid.
 
+## [1.0.0-rc13]
+
+### Fixed
+- Restoring a backup refuses files that unpack to an unreasonable size.
+- Answers from Nextcloud are always read in the background.
+
 ## [1.0.0-rc12]
 
 ### Changed
