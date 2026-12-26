@@ -4,6 +4,11 @@ All notable changes to UltimateAlarm. The format follows [Keep a Changelog](http
 versions follow [SemVer](https://semver.org/); the same text is kept under `fastlane/metadata/android/*/changelogs`
 for F-Droid.
 
+## [1.0.0-rc10]
+
+### Changed
+- New app icon, in the style of the other apps of the suite.
+
 ## [1.0.0-rc9]
 
 ### Changed
