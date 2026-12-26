@@ -56,7 +56,7 @@ class WebDav(
     /** Files directly inside [folder] (not sub-folders). An absent folder is an empty list. */
     suspend fun list(folder: String): List<DavFile> {
         val body = PROPFIND_BODY.toRequestBody(XML)
-        return execute("PROPFIND", urlOf(folder, trailingSlash = true), body, mapOf("Depth" to "1")).use { response ->
+        return execute("PROPFIND", urlOf(folder, trailingSlash = true), body, mapOf("Depth" to "1")) { response ->
             when (response.code) {
                 207 -> MultiStatus.parse(readText(response)).filter { !it.isCollection && it.status in 200..299 }.map {
                     DavFile(it.href.trimEnd('/').substringAfterLast('/').let(::decode), it.size, it.modified)
@@ -72,25 +72,25 @@ class WebDav(
         // Creates every level: MKCOL only makes the last one.
         val parts = folder.split('/').filter { it.isNotEmpty() }
         for (i in parts.indices) {
-            execute("MKCOL", urlOf(parts.take(i + 1).joinToString("/"), trailingSlash = true), null).use { response ->
+            execute("MKCOL", urlOf(parts.take(i + 1).joinToString("/"), trailingSlash = true), null) { response ->
                 if (response.code !in setOf(201, 405)) throw failure(response)
             }
         }
     }
 
-    suspend fun get(path: String): ByteArray = execute("GET", urlOf(path), null).use { response ->
+    suspend fun get(path: String): ByteArray = execute("GET", urlOf(path), null) { response ->
         if (response.code != 200) throw failure(response)
         readBytes(response)
     }
 
     suspend fun put(path: String, bytes: ByteArray) {
-        execute("PUT", urlOf(path), bytes.toRequestBody(ZIP)).use { response ->
+        execute("PUT", urlOf(path), bytes.toRequestBody(ZIP)) { response ->
             if (response.code !in setOf(200, 201, 204)) throw failure(response)
         }
     }
 
     suspend fun delete(path: String) {
-        execute("DELETE", urlOf(path), null).use { response ->
+        execute("DELETE", urlOf(path), null) { response ->
             if (response.code !in setOf(200, 204, 404)) throw failure(response)
         }
     }
@@ -102,7 +102,11 @@ class WebDav(
         return builder.build()
     }
 
-    private suspend fun execute(method: String, url: HttpUrl, body: RequestBody?, headers: Map<String, String> = emptyMap()): Response =
+    /**
+     * Sends the request and gives the answer to [read], which runs on the same background thread: the body may still be
+     * arriving, and reading it anywhere else would be network access on the caller's thread.
+     */
+    private suspend fun <T> execute(method: String, url: HttpUrl, body: RequestBody?, headers: Map<String, String> = emptyMap(), read: (Response) -> T): T =
         withContext(Dispatchers.IO) {
             var target = url
             var hops = 0
@@ -118,7 +122,13 @@ class WebDav(
                     throw translate(e)
                 }
                 val location = if (response.code in REDIRECTS) response.header("Location") else null
-                if (location == null) return@withContext response
+                if (location == null) {
+                    return@withContext try {
+                        runInterruptible { response.use(read) }
+                    } catch (e: IOException) {
+                        throw translate(e)
+                    }
+                }
                 val next = response.request.url.resolve(location)
                 response.close()
                 if (next == null || ++hops > MAX_REDIRECTS) throw DavException(DavError.NETWORK, "Too many or invalid redirects")

@@ -1,0 +1,2 @@
+- Al restaurar una copia se rechazan archivos que ocupan demasiado al abrirse.
+- Las respuestas de Nextcloud se leen siempre en segundo plano.

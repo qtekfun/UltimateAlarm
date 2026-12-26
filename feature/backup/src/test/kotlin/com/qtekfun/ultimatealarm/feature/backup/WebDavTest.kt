@@ -1,14 +1,21 @@
 package com.qtekfun.ultimatealarm.feature.backup
 
 import java.time.Instant
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
+import okhttp3.ResponseBody.Companion.asResponseBody
+import okio.Buffer
+import okio.ForwardingSource
+import okio.buffer
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -37,6 +44,30 @@ class WebDavTest {
             <d:propstat><d:prop><d:resourcetype/></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>
         </d:multistatus>
     """.trimIndent()
+
+    @Test
+    fun `the answer is read off the caller's thread`() {
+        server.enqueue(MockResponse.Builder().code(207).body(listing).build())
+        server.enqueue(MockResponse.Builder().code(200).body("zip").build())
+        val readers = mutableSetOf<Thread>()
+        val client = WebDav.defaultClient().newBuilder().addInterceptor { chain ->
+            val answer = chain.proceed(chain.request())
+            val watched = object : ForwardingSource(answer.body.source()) {
+                override fun read(sink: Buffer, byteCount: Long): Long {
+                    readers += Thread.currentThread()
+                    return super.read(sink, byteCount)
+                }
+            }
+            answer.newBuilder().body(watched.buffer().asResponseBody(null, -1)).build()
+        }.build()
+        val watchedDav = WebDav(server.url("/remote.php/dav/files/zoe/"), "zoe", "app-pass", client, requireHttps = false)
+        runBlocking {
+            watchedDav.list("UltimateAlarm")
+            watchedDav.get("UltimateAlarm/a.zip")
+        }
+        assertTrue(readers.isNotEmpty())
+        assertFalse(Thread.currentThread() in readers)
+    }
 
     @Test
     fun `lists files of a folder, authenticated`() = runTest {
