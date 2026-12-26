@@ -1,0 +1,1 @@
+El icono de la pantalla de inicio ahora dice Alarms. La app conserva su nombre completo, UltimateAlarm, en los ajustes del sistema y dentro de la app.

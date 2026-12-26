@@ -4,6 +4,11 @@ All notable changes to UltimateAlarm. The format follows [Keep a Changelog](http
 versions follow [SemVer](https://semver.org/); the same text is kept under `fastlane/metadata/android/*/changelogs`
 for F-Droid.
 
+## [1.0.0-rc9]
+
+### Changed
+- The icon on the home screen now says Alarms. The app keeps its full name, UltimateAlarm, in the system settings and inside the app.
+
 ## [1.0.0-rc8]
 
 ### Added
