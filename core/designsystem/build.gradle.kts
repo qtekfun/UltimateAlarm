@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatealarm.core.designsystem"
+    namespace = "com.alforjadigital.ultimatealarm.core.designsystem"
     buildFeatures {
         compose = true
     }

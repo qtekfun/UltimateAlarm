@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatealarm.core.data"
+    namespace = "com.alforjadigital.ultimatealarm.core.data"
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatealarm.feature.ringing"
+    namespace = "com.alforjadigital.ultimatealarm.feature.ringing"
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

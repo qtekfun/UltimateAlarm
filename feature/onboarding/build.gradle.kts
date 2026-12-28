@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatealarm.feature.onboarding"
+    namespace = "com.alforjadigital.ultimatealarm.feature.onboarding"
     buildFeatures {
         compose = true
     }

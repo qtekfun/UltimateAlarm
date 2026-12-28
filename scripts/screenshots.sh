@@ -6,7 +6,7 @@
 set -uo pipefail
 . "$(dirname "$0")/ui.sh"
 
-PKG=com.qtekfun.ultimatealarm.debug
+PKG=com.alforjadigital.ultimatealarm.debug
 OUT=${1:-screenshots}
 APK=app/build/outputs/apk/debug/app-debug.apk
 
@@ -23,7 +23,7 @@ for LOCALE in en-US es-ES; do
   adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
   adb shell appops set "$PKG" SYSTEM_EXEMPT_FROM_POWER_RESTRICTIONS allow || true
 
-  adb shell am start -n "$PKG/com.qtekfun.ultimatealarm.MainActivity" > /dev/null
+  adb shell am start -n "$PKG/com.alforjadigital.ultimatealarm.MainActivity" > /dev/null
   sleep 6
   shot 01_assistant
   tap_text '^(Skip|Omitir)$' 3
@@ -68,7 +68,7 @@ done
 # Dark mode (Settings → Appearance follows the system by default), Spanish: list, editor, settings, timer, stopwatch.
 LOCALE=es-ES
 adb shell cmd uimode night yes
-adb shell am start -n "$PKG/com.qtekfun.ultimatealarm.MainActivity" > /dev/null
+adb shell am start -n "$PKG/com.alforjadigital.ultimatealarm.MainActivity" > /dev/null
 sleep 5
 shot 08_alarms_dark
 tap_id add_alarm 3
