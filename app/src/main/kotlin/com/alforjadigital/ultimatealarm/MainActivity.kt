@@ -153,7 +153,9 @@ private fun AppNavHost() {
             BackScaffold(stringResource(R.string.settings_backup), onBack = { nav.popBackStack() }) { BackupScreen(it) }
         }
         composable(Routes.VACATIONS) {
-            BackScaffold(stringResource(com.alforjadigital.ultimatealarm.feature.alarms.R.string.vacations), onBack = { nav.popBackStack() }) { VacationsScreen(it) }
+            BackScaffold(stringResource(com.alforjadigital.ultimatealarm.feature.alarms.R.string.vacations), onBack = {
+                nav.popBackStack()
+            }) { VacationsScreen(it) }
         }
         composable(Routes.DIAGNOSTICS) {
             BackScaffold(stringResource(R.string.diagnostics), onBack = { nav.popBackStack() }) { DiagnosticsScreen(it) }
@@ -182,7 +184,10 @@ private fun MainScreen(onEdit: (Long) -> Unit, onDiagnostics: () -> Unit, onSett
                 actions = {
                     if (current == Destination.ALARMS) {
                         IconButton(onClick = onVacations) {
-                            Icon(Icons.Outlined.BeachAccess, contentDescription = stringResource(com.alforjadigital.ultimatealarm.feature.alarms.R.string.vacations))
+                            Icon(
+                                Icons.Outlined.BeachAccess,
+                                contentDescription = stringResource(com.alforjadigital.ultimatealarm.feature.alarms.R.string.vacations)
+                            )
                         }
                     }
                     IconButton(onClick = onDiagnostics) { Icon(Icons.Outlined.MonitorHeart, contentDescription = stringResource(R.string.diagnostics)) }
