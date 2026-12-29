@@ -27,7 +27,7 @@ Builds:
       - yes
 
 # SHA-256 of the release certificate (CN=Qtekfun), as published in every release's APK.
-AllowedAPKSigningKeys: f618cc0383408f1332cf9021450c39256b20e4865a65e043f27efee31af43c36
+AllowedAPKSigningKeys: 385022bb6773723762a4bf67c59356ac1a0e286ef76c3761447243a4d6041cc2
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$
