@@ -4,6 +4,11 @@ All notable changes to UltimateAlarm. The format follows [Keep a Changelog](http
 versions follow [SemVer](https://semver.org/); the same text is kept under `fastlane/metadata/android/*/changelogs`
 for F-Droid.
 
+## [1.0.0-rc14]
+
+### Changed
+- New package name: `com.alforjadigital.ultimatealarm`. Android sees a new app: it installs next to the old one and does not take its data.
+
 ## [1.0.0-rc13]
 
 ### Fixed

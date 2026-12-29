@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatealarm.feature.holidays"
+    namespace = "com.alforjadigital.ultimatealarm.feature.holidays"
 }
 
 dependencies {

@@ -1,0 +1,35 @@
+# Draft of the F-Droid metadata (for a merge request to gitlab.com/fdroid/fdroiddata), submitted after 1.0.
+# Fill in `commit` with the release tag's commit before submitting.
+Categories:
+  - Time
+License: GPL-3.0-or-later
+AuthorName: qtekfun
+SourceCode: https://github.com/qtekfun/UltimateAlarm
+IssueTracker: https://github.com/qtekfun/UltimateAlarm/issues
+Changelog: https://github.com/qtekfun/UltimateAlarm/blob/HEAD/CHANGELOG.md
+
+AutoName: UltimateAlarm
+
+RepoType: git
+Repo: https://github.com/qtekfun/UltimateAlarm.git
+Binaries: https://github.com/qtekfun/UltimateAlarm/releases/download/v%v/UltimateAlarm-%v.apk
+
+Builds:
+  - versionName: 1.0.0-rc14
+    versionCode: 1000014
+    commit: TODO_RELEASE_TAG_COMMIT
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless
+      - update-java-alternatives -a
+    gradle:
+      - yes
+
+# SHA-256 of the release certificate (CN=Qtekfun), as published in every release's APK.
+AllowedAPKSigningKeys: 385022bb6773723762a4bf67c59356ac1a0e286ef76c3761447243a4d6041cc2
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$
+CurrentVersion: 1.0.0-rc14
+CurrentVersionCode: 1000014

@@ -85,7 +85,7 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:showWhenLocked="true"
-            android:taskAffinity="com.qtekfun.ultimatealarm.ringing"
+            android:taskAffinity="com.alforjadigital.ultimatealarm.ringing"
             android:theme="@style/Theme.UltimateAlarm.Ringing" />
     </application>
 </manifest>

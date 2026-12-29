@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.qtekfun.ultimatealarm.feature.clock"
+    namespace = "com.alforjadigital.ultimatealarm.feature.clock"
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

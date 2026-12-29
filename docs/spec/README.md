@@ -1,6 +1,6 @@
 # UltimateAlarm — paquete SDD
 
-`com.qtekfun.ultimatealarm` · familia Ultimate · Android 12+ (minSdk 31), con y sin GMS.
+`com.alforjadigital.ultimatealarm` · familia Ultimate · Android 12+ (minSdk 31), con y sin GMS.
 
 Despertador que sabe qué días son festivo, te avisa la víspera y te deja decidir; con programación flexible (días de la semana, turnos, excepciones por día, vacaciones), alarmas de un solo uso que se borran solas, "saltar mañana" por alarma, alarma de respaldo, retos para apagar, temporizador, cronómetro y copia de seguridad local + Nextcloud.
 
