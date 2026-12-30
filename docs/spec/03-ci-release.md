@@ -1,5 +1,7 @@
 # 03 — CI, firma y releases
 
+> Sustituido el 2026-12-30: la CI, la firma y las versiones están en el servidor del proyecto, con un solo APK para todos los procesadores (`RELEASING.md` y `.forgejo/workflows/`). Lo que sigue es el plan de entonces.
+
 Modelo idéntico a UltimateGallery / UltimatePhone: GitHub Actions + GitHub Releases + metadatos F-Droid desde el día 1. Sin release-please.
 
 ## Workflows

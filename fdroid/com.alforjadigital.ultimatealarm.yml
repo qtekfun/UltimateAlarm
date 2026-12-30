@@ -30,6 +30,6 @@ Builds:
 AllowedAPKSigningKeys: 385022bb6773723762a4bf67c59356ac1a0e286ef76c3761447243a4d6041cc2
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?$
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
 CurrentVersion: 1.0.0-rc14
 CurrentVersionCode: 1000014

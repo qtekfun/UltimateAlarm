@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Takes the store screenshots on a running emulator with the debug build installed, in English and Spanish.
-# Usage: scripts/screenshots.sh <output dir>. Run by .github/workflows/screenshots.yml. Elements are found by their text
+# Usage: scripts/screenshots.sh <output dir>. Run by hand, on an emulator. Elements are found by their text
 # (scripts/ui.sh, as in UltimatePhone), so layout changes do not break it; a step that cannot find its element is skipped.
 # No personal data: the emulator is empty and every alarm is created here.
 set -uo pipefail

@@ -4,6 +4,8 @@ Claude Code **nunca** genera, lee ni mueve material de claves. Solo declara los 
 
 > Si UltimateGallery/UltimatePhone usan otros nombres de secrets, usa esos mismos aquí y en `03-ci-release.md` para mantener la familia homogénea.
 
+> Los nombres y el sitio de los secrets cambiaron el 2026-12-30: ver `RELEASING.md`.
+
 ## 1. Generar el keystore
 
 ```bash
