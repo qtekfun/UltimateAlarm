@@ -4,103 +4,43 @@ All notable changes to UltimateAlarm. The format follows [Keep a Changelog](http
 versions follow [SemVer](https://semver.org/); the same text is kept under `fastlane/metadata/android/*/changelogs`
 for F-Droid.
 
-## [1.0.0-rc14]
+## [1.0.0]
 
-### Changed
-- New package name: `com.alforjadigital.ultimatealarm`. Android sees a new app: it installs next to the old one and does not take its data.
-
-## [1.0.0-rc13]
-
-### Fixed
-- Restoring a backup refuses files that unpack to an unreasonable size.
-- Answers from Nextcloud are always read in the background.
-
-## [1.0.0-rc12]
-
-### Changed
-- The notification icon is now the alarm clock of the app icon.
-
-## [1.0.0-rc11]
-
-### Changed
-- The name under the icon follows the phone's language: Alarmas in Spanish.
-
-## [1.0.0-rc10]
-
-### Changed
-- New app icon, in the style of the other apps of the suite.
-
-## [1.0.0-rc9]
-
-### Changed
-- The icon on the home screen now says Alarms. The app keeps its full name, UltimateAlarm, in the system settings and inside the app.
-
-## [1.0.0-rc8]
+It gathers everything of the release candidates of 1.0.0.
 
 ### Added
 - Settings → Turn the screen on: choose whether a ringing alarm lights the screen by itself (on by default).
-
-### Fixed
-- The volume buttons now snooze or dismiss (as chosen in Settings) also with the screen off or when the alarm screen is not in front, and never lower the alarm.
-- A ringing alarm turns the screen on even when the system does not open the full-screen alarm.
-
-## [1.0.0-rc7]
-
-### Changed
-- Timer and stopwatch redesigned in the new style: a large keypad that fills from the right, quick timers that start at once, running timers with a ring and a big pause button; the stopwatch inside a ring with large round buttons and laps with hundredths.
-- Louder alarm tones (+6 dB), and the volume ramp starts clearly audible and rises evenly instead of staying almost silent for its first half.
-
-## [1.0.0-rc6]
-
-### Added
 - Swipe sideways between Alarms, Timer and Stopwatch.
-
-### Fixed
-- Some icons and buttons (add, snooze, skip, backup) kept indigo or teal whatever colour you chose; they now follow it, and so does the ringing screen.
-
-## [1.0.0-rc5]
-
-New look ("Amanecer").
-
-### Added
 - Settings → Appearance: system, light or dark mode, and the colour (orange, raspberry, plum, indigo, teal, mustard, or your wallpaper's).
 - The next alarm leads the list as a large card; days an alarm will not ring (holiday, vacation, skipped) get their own notice.
 - The time is set with scroll wheels, or typed with the keyboard button.
-
-### Changed
-- New typefaces (Bricolage Grotesque, DM Sans), warm colours, rounded cards, day pills and a sun-rise ringing screen.
-
-## [1.0.0-rc4]
-
-Fourth release candidate.
-
-### Fixed
-- When holidays cannot be downloaded because the app has no internet (for example, its network permission is off, or a VPN or private DNS blocks it), Settings → Holidays now says so and opens the app's system settings, instead of showing a technical error.
-
-## [1.0.0-rc3]
-
-Third release candidate.
-
-### Removed
-- Madrid's official open-data calendar: its download did not work. Madrid's local holidays keep coming from the compiled municipal calendar (Calendarios Nacionales), with the same dates.
-
-## [1.0.0-rc2]
-
-Second release candidate.
-
-### Fixed
-- The first-run assistant closed the app on the "Your phone" step: the release build had dropped the manufacturer guide texts.
-
-## [1.0.0-rc1]
-
-Phase 12: ready for F-Droid (release candidate).
-
-### Added
 - New adaptive and monochrome icon.
 - Store screenshots in English and Spanish, taken automatically on an emulator.
 - Licence review and dependency audit (no Google Play services, Firebase or ML Kit).
 
+### Changed
+- New package name: `com.alforjadigital.ultimatealarm`. Android sees a new app: it installs next to the old one and does not take its data.
+- The notification icon is now the alarm clock of the app icon.
+- The name under the icon follows the phone's language: Alarmas in Spanish.
+- New app icon, in the style of the other apps of the suite.
+- The icon on the home screen now says Alarms. The app keeps its full name, UltimateAlarm, in the system settings and inside the app.
+- Timer and stopwatch redesigned in the new style: a large keypad that fills from the right, quick timers that start at once, running timers with a ring and a big pause button; the stopwatch inside a ring with large round buttons and laps with hundredths.
+- Louder alarm tones (+6 dB), and the volume ramp starts clearly audible and rises evenly instead of staying almost silent for its first half.
+- New typefaces (Bricolage Grotesque, DM Sans), warm colours, rounded cards, day pills and a sun-rise ringing screen.
+- Built, signed and published from the project's own server.
+- One APK for every phone. The separate ones for each processor were almost as big.
+
+### Removed
+- Madrid's official open-data calendar: its download did not work. Madrid's local holidays keep coming from the compiled municipal calendar (Calendarios Nacionales), with the same dates.
+
 ### Fixed
+- Restoring a backup refuses files that unpack to an unreasonable size.
+- Answers from Nextcloud are always read in the background.
+- The volume buttons now snooze or dismiss (as chosen in Settings) also with the screen off or when the alarm screen is not in front, and never lower the alarm.
+- A ringing alarm turns the screen on even when the system does not open the full-screen alarm.
+- Some icons and buttons (add, snooze, skip, backup) kept indigo or teal whatever colour you chose; they now follow it, and so does the ringing screen.
+- When holidays cannot be downloaded because the app has no internet (for example, its network permission is off, or a VPN or private DNS blocks it), Settings → Holidays now says so and opens the app's system settings, instead of showing a technical error.
+- The first-run assistant closed the app on the "Your phone" step: the release build had dropped the manufacturer guide texts.
 - Screens without their own bar (such as the alarm editor) showed a dark background in the light theme.
 
 ## [0.9.0]
