@@ -27,7 +27,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.dynamicLightColorScheme
@@ -53,6 +52,7 @@ import com.alforjadigital.ultimatealarm.core.data.VolumeButtonAction
 import com.alforjadigital.ultimatealarm.core.designsystem.AccentColor
 import com.alforjadigital.ultimatealarm.core.designsystem.AppearanceStore
 import com.alforjadigital.ultimatealarm.core.designsystem.ThemeMode
+import com.alforjadigital.ultimatealarm.core.designsystem.ValueSlider
 import com.alforjadigital.ultimatealarm.feature.ringing.Rescheduler
 import com.alforjadigital.ultimatealarm.feature.sounds.SoundCatalog
 import com.alforjadigital.ultimatealarm.feature.sounds.SoundPickerDialog
@@ -129,7 +129,7 @@ fun SettingsScreen(onHolidays: () -> Unit, onBackup: () -> Unit, onAssistant: ()
             }
             if (bedtime) {
                 Text(stringResource(R.string.settings_bedtime_hours, bedtimeHours))
-                Slider(
+                ValueSlider(
                     value = bedtimeHours.toFloat(),
                     onValueChange = { bedtimeHours = it.roundToInt() },
                     onValueChangeFinished = {

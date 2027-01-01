@@ -50,7 +50,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alforjadigital.ultimatealarm.R
 import com.alforjadigital.ultimatealarm.core.data.HolidayEntry
@@ -128,8 +128,8 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 private fun CountryPicker(country: String, onSelect: (String) -> Unit) {
     Dropdown(
         label = stringResource(R.string.holidays_country),
-        value = Locale("", country).displayCountry,
-        options = Regions.countries.map { it to Locale("", it).displayCountry },
+        value = regionName(country),
+        options = Regions.countries.map { it to regionName(it) },
         onSelect = onSelect
     )
 }
@@ -384,3 +384,5 @@ private fun AddHoliday(onAdd: (LocalDate, String, Boolean) -> Unit) {
         ) { DatePicker(state = dateState) }
     }
 }
+
+private fun regionName(country: String): String = Locale.Builder().setRegion(country).build().displayCountry

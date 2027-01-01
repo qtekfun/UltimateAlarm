@@ -11,7 +11,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.alforjadigital.ultimatealarm.core.data.Challenge
+import com.alforjadigital.ultimatealarm.core.designsystem.ValueSlider
 import com.alforjadigital.ultimatealarm.feature.ringing.challenge.CodeScanner
 import com.alforjadigital.ultimatealarm.feature.ringing.challenge.NfcTagListener
 import com.alforjadigital.ultimatealarm.feature.ringing.challenge.hasCamera
@@ -58,14 +58,14 @@ fun ChallengeSection(encoded: String?, onChange: (String?) -> Unit) {
         Choice(stringResource(R.string.challenge_math), kind == ChallengeKind.MATH) { onChange(Challenge.Math().encode()) }
         if (challenge is Challenge.Math) {
             Text(stringResource(R.string.challenge_difficulty, challenge.difficulty))
-            Slider(
+            ValueSlider(
                 value = challenge.difficulty.toFloat(),
                 onValueChange = { onChange(challenge.copy(difficulty = it.roundToInt()).encode()) },
                 valueRange = 1f..Challenge.MAX_DIFFICULTY.toFloat(),
                 steps = Challenge.MAX_DIFFICULTY - 2
             )
             Text(stringResource(R.string.challenge_operations, challenge.operations))
-            Slider(
+            ValueSlider(
                 value = challenge.operations.toFloat(),
                 onValueChange = { onChange(challenge.copy(operations = it.roundToInt()).encode()) },
                 valueRange = 1f..MAX_PROBLEMS.toFloat(),
