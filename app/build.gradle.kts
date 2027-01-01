@@ -98,8 +98,6 @@ kotlin {
 // Only free licenses may ship in the APK (F-Droid). Anything else fails the build.
 licensee {
     allow("Apache-2.0")
-    allow("MIT")
-    allow("BSD-3-Clause")
     // Bouncy Castle: MIT-style licence without an SPDX id in its POM; only Argon2id is used (backup encryption).
     allowUrl("https://www.bouncycastle.org/licence.html")
 }
