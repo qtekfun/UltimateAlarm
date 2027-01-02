@@ -9,8 +9,6 @@ Despertador que sabe qué días son festivo, te avisa la víspera y te deja deci
 | Fichero | Para qué |
 |---|---|
 | `KEYS.md` | **Paso 0, lo haces tú**: generar el JKS en `~/keys` y subir los secrets a GitHub |
-| `KICKOFF.md` | Prompt para arrancar Claude Code |
-| `CLAUDE.md` | Reglas permanentes del repo (va a la raíz) |
 | `01-requisitos.md` | Requisitos funcionales y no funcionales, numerados |
 | `02-diseno.md` | Arquitectura, modelo de datos, motor de programación, festivos, fiabilidad, sonidos, backup |
 | `03-ci-release.md` | CI, firma, releases por fase y F-Droid |

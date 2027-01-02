@@ -17,7 +17,7 @@ import kotlin.math.sin
  * Plays a tone on the alarm stream (USAGE_ALARM), looping, trying [chain] in order (§5.3): the chosen sound, the pack
  * default, the system alarm tone, and finally a generated beep. Each source gets [START_TIMEOUT_MS] to start; a missing
  * file, a lost permission or storage locked before the first unlock just moves on. Something always sounds
- * (CLAUDE.md rule 1).
+ *.
  */
 class TonePlayer(
     private val context: Context,

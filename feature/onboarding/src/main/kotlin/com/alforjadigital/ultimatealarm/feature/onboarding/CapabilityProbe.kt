@@ -9,7 +9,7 @@ import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.PowerManager
 
-/** What the device lets the app do, read at runtime (CLAUDE.md rule 7: never assumed from the manufacturer). */
+/** What the device lets the app do, read at runtime (never assumed from the manufacturer). */
 data class Capabilities(
     val exactAlarms: Boolean,
     val fullScreenIntent: Boolean,

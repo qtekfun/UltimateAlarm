@@ -1,6 +1,6 @@
-# Paso 0 — Claves de firma (lo ejecutas tú, no Claude Code)
+# Paso 0 — Claves de firma (lo ejecutas tú)
 
-Claude Code **nunca** genera, lee ni mueve material de claves. Solo declara los nombres de los secrets que usa el workflow.
+Nadie más genera, lee ni mueve material de claves. El repo solo declara los nombres de los secrets que usa el workflow.
 
 > Si UltimateGallery/UltimatePhone usan otros nombres de secrets, usa esos mismos aquí y en `03-ci-release.md` para mantener la familia homogénea.
 
