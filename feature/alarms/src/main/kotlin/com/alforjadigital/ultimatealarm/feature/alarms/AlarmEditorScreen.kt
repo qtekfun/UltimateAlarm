@@ -46,7 +46,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -77,9 +76,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alforjadigital.ultimatealarm.core.data.Alarm
+import com.alforjadigital.ultimatealarm.core.designsystem.ValueSlider
 import com.alforjadigital.ultimatealarm.core.designsystem.card
 import com.alforjadigital.ultimatealarm.core.scheduling.AlarmKind
 import com.alforjadigital.ultimatealarm.core.scheduling.Schedule
@@ -385,7 +385,7 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 private fun SliderRow(label: String, value: Float, range: ClosedFloatingPointRange<Float>, steps: Int = 0, onChange: (Float) -> Unit) {
     Column {
         Text(label, style = MaterialTheme.typography.bodyMedium)
-        Slider(value = value, onValueChange = onChange, valueRange = range, steps = steps)
+        ValueSlider(value = value, onValueChange = onChange, valueRange = range, steps = steps)
     }
 }
 

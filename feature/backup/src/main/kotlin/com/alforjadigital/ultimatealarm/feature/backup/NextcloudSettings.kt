@@ -57,10 +57,11 @@ class NextcloudSettings(context: Context, private val vault: SecretVault = Secre
     fun accountJson(): String = Json.encodeToString(account)
 
     fun restoreAccount(json: String) {
-        account = Json { ignoreUnknownKeys = true }.decodeFromString<NextcloudAccount>(json)
+        account = lenient.decodeFromString<NextcloudAccount>(json)
     }
 
     private companion object {
+        val lenient = Json { ignoreUnknownKeys = true }
         const val DEFAULT_KEEP = 10
         const val MAX_KEEP = 100
         const val KEY_SERVER = "server"

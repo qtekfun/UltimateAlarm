@@ -12,15 +12,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,13 +37,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alforjadigital.ultimatealarm.core.data.RestoreMode
+import com.alforjadigital.ultimatealarm.core.designsystem.ValueSlider
 import java.text.DateFormat
 import java.util.Date
 import kotlin.math.roundToInt
@@ -153,7 +155,8 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
 fun BackupScreen(modifier: Modifier = Modifier, viewModel: BackupViewModel = viewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var includeAudio by rememberSaveable { mutableStateOf(false) }
-    var exportPassword by rememberSaveable { mutableStateOf("") }
+    val exportPasswordField = rememberTextFieldState()
+    val exportPassword = exportPasswordField.text.toString()
     val create = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         uri?.let { viewModel.export(it, includeAudio, exportPassword) }
     }
@@ -164,7 +167,7 @@ fun BackupScreen(modifier: Modifier = Modifier, viewModel: BackupViewModel = vie
         Text(stringResource(R.string.backup_file), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.backup_file_help), style = MaterialTheme.typography.bodySmall)
         SwitchRow(stringResource(R.string.backup_include_audio), includeAudio) { includeAudio = it }
-        PasswordField(exportPassword, stringResource(R.string.backup_export_password)) { exportPassword = it }
+        PasswordField(exportPasswordField, stringResource(R.string.backup_export_password))
         Text(stringResource(R.string.backup_export_password_help), style = MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { create.launch(BackupService.fileName()) }, enabled = !state.busy) { Text(stringResource(R.string.backup_export)) }
@@ -202,7 +205,8 @@ private fun NextcloudSection(viewModel: BackupViewModel, busy: Boolean) {
     val saved = remember { viewModel.settings.account }
     var server by rememberSaveable { mutableStateOf(saved.server) }
     var user by rememberSaveable { mutableStateOf(saved.username) }
-    var password by rememberSaveable { mutableStateOf(saved.password) }
+    val passwordField = rememberTextFieldState(saved.password)
+    val password = passwordField.text.toString()
     var folder by rememberSaveable { mutableStateOf(saved.folder) }
     var auto by rememberSaveable { mutableStateOf(viewModel.settings.auto) }
     var keep by rememberSaveable { mutableStateOf(viewModel.settings.keep) }
@@ -213,10 +217,10 @@ private fun NextcloudSection(viewModel: BackupViewModel, busy: Boolean) {
     Text(stringResource(R.string.backup_nextcloud_help), style = MaterialTheme.typography.bodySmall)
     Field(server, stringResource(R.string.backup_server), KeyboardType.Uri) { server = it }
     Field(user, stringResource(R.string.backup_user)) { user = it }
-    PasswordField(password, stringResource(R.string.backup_app_password)) { password = it }
+    PasswordField(passwordField, stringResource(R.string.backup_app_password))
     Field(folder, stringResource(R.string.backup_folder)) { folder = it }
     Text(stringResource(R.string.backup_keep, keep))
-    Slider(value = keep.toFloat(), onValueChange = { keep = it.roundToInt() }, valueRange = 1f..30f, steps = 28)
+    ValueSlider(value = keep.toFloat(), onValueChange = { keep = it.roundToInt() }, valueRange = 1f..30f, steps = 28)
     SwitchRow(stringResource(R.string.backup_auto), auto) { auto = it }
     viewModel.settings.lastError?.let {
         Text(stringResource(R.string.backup_last_error, it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
@@ -243,7 +247,8 @@ private fun NextcloudSection(viewModel: BackupViewModel, busy: Boolean) {
 @Composable
 private fun RestoreDialog(parsed: ParsedBackup, onRestore: (RestoreMode, String) -> Unit, onDismiss: () -> Unit) {
     var mode by rememberSaveable { mutableStateOf(RestoreMode.REPLACE) }
-    var password by rememberSaveable { mutableStateOf("") }
+    val passwordField = rememberTextFieldState()
+    val password = passwordField.text.toString()
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_restore_title)) },
@@ -260,7 +265,7 @@ private fun RestoreDialog(parsed: ParsedBackup, onRestore: (RestoreMode, String)
                     }
                 }
                 if (parsed.file.encryptedCredentials != null) {
-                    PasswordField(password, stringResource(R.string.backup_import_password)) { password = it }
+                    PasswordField(passwordField, stringResource(R.string.backup_import_password))
                 }
             }
         },
@@ -290,14 +295,6 @@ private fun Field(value: String, label: String, type: KeyboardType = KeyboardTyp
 }
 
 @Composable
-private fun PasswordField(value: String, label: String, onChange: (String) -> Unit) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onChange,
-        label = { Text(label) },
-        singleLine = true,
-        visualTransformation = PasswordVisualTransformation(),
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Password),
-        modifier = Modifier.fillMaxWidth()
-    )
+private fun PasswordField(state: TextFieldState, label: String) {
+    OutlinedSecureTextField(state = state, label = { Text(label) }, modifier = Modifier.fillMaxWidth())
 }

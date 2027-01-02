@@ -1,33 +1,43 @@
 # Releasing
 
-One release per phase, versions from `docs/spec/03-ci-release.md`. Releases are tagged by hand from `master`.
+## Versions
 
-1. Before the last PR of a phase: run the *Holidays snapshot* workflow (Actions → Holidays snapshot → Run workflow)
-   and merge its PR if it opened one.
-2. In the last PR of the phase:
-   - set `appVersion` in `gradle.properties` (for example `0.1.0`, `0.0.1-spike` or `1.0.0-rc1`);
-   - add a `## [x.y.z]` section to `CHANGELOG.md`;
-   - save a short version of the notes (500 bytes max) as `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`
-     and `es-ES/...`. `scripts/version-code.sh` prints the version code:
-     `(MAJOR*10000 + MINOR*100 + PATCH) * 100 + suffix` (suffix `N` for `-rcN`, `1` for `-spike`, `99` for a final version).
-   CI runs `scripts/release-notes.sh`, which fails if any of this is missing.
-3. Once that PR is merged and CI on `master` is green: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-   The *Release* workflow checks the tag against `appVersion`, builds, verifies and publishes the GitHub Release with
-   `UltimateAlarm-X.Y.Z.apk` and `SHA256SUMS.txt`. Versions with a suffix are pre-releases.
+- The version lives in one place: `appVersion` in `gradle.properties`, as plain SemVer: `1.2.3`. There are no release candidates.
+- The Android version code is derived from it, never set by hand: `(MAJOR*10000 + MINOR*100 + PATCH) * 100 + 99`. So `1.0.0` is `1000099`. The 99 keeps every version above the release candidates there were until December 2026.
 
-## Signing
+## Signing (one time)
 
-Repository secrets for a release-signed APK:
-`RELEASE_KEYSTORE_BASE64` (the keystore, base64), `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`.
-How they are created: `docs/spec/KEYS.md`. Without all four, the workflow signs with the debug key and publishes a
-pre-release marked **UNSIGNED-DEBUG**. With them, the workflow checks the APK certificate and fails if it is still the
-debug key. Never commit a keystore.
+Releases are signed with the project's own key, and the builds are reproducible: F-Droid builds the same source, checks that its APK matches the one published here and then ships ours. That way the app can be updated from F-Droid or from here interchangeably.
 
-To rebuild an already published tag (for example after fixing signing): Actions → Release → Run workflow, `tag` = `vX.Y.Z`.
-The APK, `SHA256SUMS.txt`, title and notes of that release are replaced.
+1. Create the key, and keep the file and passwords somewhere safe and **backed up**: if the key is lost, users would have to uninstall to update.
+   ```sh
+   keytool -genkeypair -v -keystore ultimatealarm-release.jks -alias ultimatealarm \
+     -keyalg RSA -keysize 4096 -validity 10000
+   ```
+2. Add these secrets to the repository (Settings → Actions → Secrets). Only the job that signs sees them, and nothing of the project runs there:
+   - `UA_KEYSTORE_BASE64`: `base64 -w0 ultimatealarm-release.jks`
+   - `UA_KEYSTORE_PASSWORD`, `UA_KEY_ALIAS` (`ultimatealarm`), `UA_KEY_PASSWORD`
+3. For F-Droid, give them the certificate fingerprint (`AllowedAPKSigningKeys` in its metadata):
+   ```sh
+   keytool -list -v -keystore ultimatealarm-release.jks -alias ultimatealarm | grep SHA256
+   ```
+
+`./gradlew assembleRelease` always builds an unsigned APK, which is what F-Droid does before comparing.
+
+## Making a release
+
+1. Run the **Holidays snapshot** workflow by hand and merge its pull request, if it opens one.
+2. Add a `## [X.Y.Z]` section to `CHANGELOG.md`.
+3. Write a short summary for the stores in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `es-ES/changelogs/<versionCode>.txt` (at most 500 characters).
+4. Set `appVersion=X.Y.Z` in `gradle.properties`.
+5. Commit (`chore: release X.Y.Z`), merge to `master`, then tag and push the tag:
+   ```sh
+   git tag vX.Y.Z && git push origin vX.Y.Z
+   ```
+6. The **Release** workflow checks that the tag matches `appVersion`, runs `./gradlew check`, builds, signs and publishes a release with the APK, its SHA-256 and the notes of that version. Run by hand, it is a dry run that publishes nothing.
+7. F-Droid picks the new tag up by itself (`UpdateCheckMode: Tags`).
+8. The same workflow sends the version to internal testing in Google Play: see [docs/google-play.md](docs/google-play.md).
 
 ## F-Droid
 
-F-Droid builds the same source and compares its APK with the one published here (reproducible build: no timestamps, pinned
-dependencies, no dependency metadata in the APK). Metadata lives in `fastlane/metadata/android/<locale>/` and the draft
-recipe in `fdroid/`. Submission happens after 1.0.
+`fdroid/com.alforjadigital.ultimatealarm.yml` is the app's metadata as submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.alforjadigital.ultimatealarm.yml`). It has no comments because fdroiddata's tools remove them. Before the first submission, fill in `commit` (the full hash of the release commit) and `AllowedAPKSigningKeys` (the SHA-256 of the release certificate, see above). F-Droid builds each tagged version with JDK 21, like CI, checks that its APK matches ours (`Binaries`, `AllowedAPKSigningKeys`) and then publishes ours.
