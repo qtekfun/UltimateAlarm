@@ -29,6 +29,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -177,7 +179,21 @@ fun SettingsScreen(onHolidays: () -> Unit, onBackup: () -> Unit, onAssistant: ()
                 }
             }
         }
+        SourceLink()
     }
+}
+
+private const val SOURCE_URL = "https://github.com/alforjadigital/UltimateAlarm"
+
+/** Where the code of the app is. */
+@Composable
+private fun SourceLink(modifier: Modifier = Modifier) {
+    val browser = LocalUriHandler.current
+    TextButton(
+        // A phone may have no browser: then there is nothing to open.
+        onClick = { runCatching { browser.openUri(SOURCE_URL) } },
+        modifier = modifier
+    ) { Text(stringResource(R.string.source_code)) }
 }
 
 @Composable
